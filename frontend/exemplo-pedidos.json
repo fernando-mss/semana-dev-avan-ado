@@ -1,0 +1,82 @@
+{
+  "lista_pedidos": [
+    {
+      "id_pedido_arquivo": "PED001",
+      "id_cliente_arquivo": "CLI001",
+      "itens_pedido_arquivo": [
+        {
+          "produto": "Notebook Dell Inspiron 15",
+          "quantidade": 1
+        },
+        {
+          "produto": "Mouse Wireless Logitech",
+          "quantidade": 2
+        }
+      ]
+    },
+    {
+      "id_pedido_arquivo": "PED002",
+      "id_cliente_arquivo": "CLI002",
+      "itens_pedido_arquivo": [
+        {
+          "produto": "Smartphone Samsung Galaxy S24",
+          "quantidade": 1
+        },
+        {
+          "produto": "Carregador USB-C 25W",
+          "quantidade": 1
+        },
+        {
+          "produto": "Pelicula Protetora",
+          "quantidade": 2
+        }
+      ]
+    },
+    {
+      "id_pedido_arquivo": "PED003",
+      "id_cliente_arquivo": "CLI003",
+      "itens_pedido_arquivo": [
+        {
+          "produto": "Tablet iPad Air",
+          "quantidade": 1
+        },
+        {
+          "produto": "Apple Pencil",
+          "quantidade": 1
+        },
+        {
+          "produto": "Capa Protetora iPad",
+          "quantidade": 1
+        }
+      ]
+    },
+    {
+      "id_pedido_arquivo": "PED004",
+      "id_cliente_arquivo": "CLI004",
+      "itens_pedido_arquivo": [
+        {
+          "produto": "Fone de Ouvido Sony WH-1000XM5",
+          "quantidade": 1
+        }
+      ]
+    },
+    {
+      "id_pedido_arquivo": "PED005",
+      "id_cliente_arquivo": "CLI005",
+      "itens_pedido_arquivo": [
+        {
+          "produto": "Monitor LG 27 4K",
+          "quantidade": 2
+        },
+        {
+          "produto": "Cabo HDMI 2.1",
+          "quantidade": 2
+        },
+        {
+          "produto": "Suporte Monitor Duplo",
+          "quantidade": 1
+        }
+      ]
+    }
+  ]
+}

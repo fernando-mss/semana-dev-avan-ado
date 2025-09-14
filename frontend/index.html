@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semana do Desenvolvedor - Pedidos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+  <div class="container mt-5">
+    <h1 class="mb-4 text-center">Sistema de Pedidos - Semana do Desenvolvedor</h1>
+    <p class="text-center text-muted mb-5">Sistema completo de gestão de pedidos com arquitetura orientada a eventos</p>
+
+    <!-- Formulário de envio de pedidos via API -->
+    <div class="card bg-secondary text-light mb-4">
+      <div class="card-body">
+        <h4 class="card-title">Enviar Pedido via API Gateway</h4>
+        <p class="text-muted">Envie um novo pedido através da API REST</p>
+        <form id="pedidoForm">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="pedidoId" class="form-label">Pedido ID</label>
+              <input type="text" class="form-control" placeholder="Ex: PED001" id="pedidoId" required>
+            </div>
+            <div class="col-md-6">
+              <label for="clienteId" class="form-label">Cliente ID</label>
+              <input type="text" class="form-control" placeholder="Ex: CLI001" id="clienteId" required>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-8">
+              <label for="produto" class="form-label">Produto</label>
+              <input type="text" class="form-control" placeholder="Ex: Notebook Dell" id="produto" required>
+            </div>
+            <div class="col-md-4">
+              <label for="quantidade" class="form-label">Quantidade</label>
+              <input type="number" class="form-control" placeholder="1" id="quantidade" min="1" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="enviarPedidoBtn">
+            <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+            Enviar Pedido
+          </button>
+        </form>
+        <div id="pedidoStatus" class="mt-3"></div>
+      </div>
+    </div>
+
+    <!-- Operações de Pedidos -->
+    <div class="card bg-secondary text-light mb-4">
+      <div class="card-body">
+        <h4 class="card-title">Operações de Pedidos</h4>
+        <p class="text-muted">Altere ou cancele pedidos existentes</p>
+        
+        <!-- Alterar Pedido -->
+        <div class="border-bottom border-secondary pb-3 mb-3">
+          <h6 class="text-warning">Alterar Pedido</h6>
+          <div class="row mb-2">
+            <div class="col-md-3">
+              <label for="alterarPedidoId" class="form-label">Pedido ID</label>
+              <input type="text" class="form-control" placeholder="PED001" id="alterarPedidoId">
+            </div>
+            <div class="col-md-4">
+              <label for="novoProduto" class="form-label">Novo Produto</label>
+              <input type="text" class="form-control" placeholder="Smartphone Samsung" id="novoProduto">
+            </div>
+            <div class="col-md-3">
+              <label for="novaQuantidade" class="form-label">Nova Quantidade</label>
+              <input type="number" class="form-control" placeholder="2" id="novaQuantidade" min="1">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <button class="btn btn-warning w-100" id="alterarPedidoBtn">
+                <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                Alterar
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cancelar Pedido -->
+        <div>
+          <h6 class="text-danger">Cancelar Pedido</h6>
+          <div class="row mb-2">
+            <div class="col-md-6">
+              <label for="cancelarPedidoId" class="form-label">Pedido ID</label>
+              <input type="text" class="form-control" placeholder="PED001" id="cancelarPedidoId">
+            </div>
+            <div class="col-md-6 d-flex align-items-end">
+              <button class="btn btn-danger" id="cancelarPedidoBtn">
+                <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                Cancelar Pedido
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div id="operacaoStatus" class="mt-3"></div>
+      </div>
+    </div>
+
+    <!-- Upload de arquivos para o S3 -->
+    <div class="card bg-secondary text-light mb-4">
+      <div class="card-body">
+        <h4 class="card-title">Upload de Arquivo de Pedidos (.json)</h4>
+        <p class="text-muted">Envie um arquivo JSON com múltiplos pedidos para processamento em lote</p>
+        <div class="row">
+          <div class="col-md-8">
+            <input type="file" class="form-control mb-2" id="arquivoInput" accept=".json">
+            <small class="text-muted">Formato esperado: {"lista_pedidos": [...]}</small>
+          </div>
+          <div class="col-md-4">
+            <button class="btn btn-warning w-100" id="uploadBtn">
+              <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+              Enviar para S3
+            </button>
+          </div>
+        </div>
+        <div class="upload-progress" id="uploadProgress">
+          <div class="upload-progress-bar"></div>
+        </div>
+        <div id="uploadStatus" class="mt-3"></div>
+      </div>
+    </div>
+
+    <!-- Consulta ao DynamoDB -->
+    <div class="card bg-secondary text-light">
+      <div class="card-body">
+        <h4 class="card-title">Pedidos Recentes (DynamoDB)</h4>
+        <p class="text-muted">Visualize todos os pedidos processados pelo sistema</p>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <button class="btn btn-info" id="carregarPedidosBtn">
+            <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+            Carregar Pedidos
+          </button>
+          <span class="badge bg-primary" id="contadorPedidos">0 pedidos</span>
+        </div>
+        
+        <div id="listaPedidosContainer">
+          <div class="text-center py-4" id="pedidosLoading" style="display: none;">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Carregando...</span>
+            </div>
+            <p class="mt-2">Carregando pedidos...</p>
+          </div>
+          
+          <ul class="list-group list-group-flush" id="listaPedidos">
+            <li class="list-group-item bg-dark text-light text-center">
+              Clique em "Carregar Pedidos" para visualizar os dados
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center mt-5 py-4 bg-black text-secondary">
+    <div class="container">
+      <p class="mb-2">Sistema de Pedidos - Semana do Desenvolvedor</p>
+      <p class="mb-0">
+        <small>Escola da Nuvem | Arquitetura: API Gateway + Lambda + EventBridge + SQS + DynamoDB + S3</small>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
